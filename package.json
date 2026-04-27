@@ -1,0 +1,9 @@
+{
+  "name": "heidi-bias-training",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Heidi unconscious-bias interviewer training module (static HTML + /api/submit serverless function).",
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}

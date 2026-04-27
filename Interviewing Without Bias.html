@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interviewing Without Bias, Heidi Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+<style>
+  @font-face {
+    font-family: 'Exposure';
+    src: url('fonts/Exposure_-10_.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Exposure';
+    src: url('fonts/Exposure_-10_-Italic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Exposure Display';
+    src: url('fonts/Exposure__10_.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Exposure Display';
+    src: url('fonts/Exposure__10_-Italic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  :root {
+    /* Heidi brand yellow: soft, buttery pastel */
+    --yellow: #F2EA8A;
+    --yellow-deep: #E5DB6B;
+    --yellow-hover: #EBE27A;
+    --yellow-soft: #F7F2B8;
+    --yellow-wash: #FBF8D8;
+    --ink: #1A1A1A;
+    --ink-soft: #3A3A3A;
+    --muted: #6B6B6B;
+    --paper: #FFFFFF;
+    --line: #EDE8D4;
+    --line-strong: #1A1A1A;
+    --ok: #2E7A41;
+    --ok-soft: #E6F1E8;
+    --warn: #C66A1F;
+    --warn-soft: #FCEAD6;
+    --danger: #B53823;
+    --danger-soft: #FADFD9;
+    --shadow: 0 4px 18px rgba(17,17,17,0.08);
+    --shadow-lg: 0 12px 40px rgba(17,17,17,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; text-decoration-color: var(--yellow-deep); }
+  a:hover { text-decoration-color: var(--ink); }
+
+  /* === TOP BAR === */
+  header.topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--yellow); color: var(--ink);
+    border-bottom: 1px solid rgba(26,26,26,0.12);
+  }
+  header.topbar .inner {
+    max-width: 1280px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-mark {
+    width: 20px; height: 20px;
+    display: inline-grid; place-items: center; color: var(--ink);
+    flex-shrink: 0;
+  }
+  .brand-mark svg { width: 100%; height: 100%; display: block; }
+  .brand .wordmark {
+    font-family: 'Exposure Display', 'Exposure', Georgia, serif;
+    font-weight: 400; font-style: normal;
+    font-size: 14px; line-height: 1;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .brand small {
+    font-family: 'Exposure', Georgia, serif;
+    font-weight: 400; font-style: normal;
+    color: rgba(26,26,26,0.6); font-size: 14px;
+    margin-left: 2px; letter-spacing: 0;
+    line-height: 1;
+  }
+  .topbar-meta { display: flex; gap: 10px; align-items: center; font-size: 12px; }
+  .topbar-meta .chip {
+    background: rgba(26,26,26,0.06); color: var(--ink);
+    border: 1px solid rgba(26,26,26,0.15);
+    padding: 4px 10px; border-radius: 999px; font-weight: 600;
+  }
+  .topbar-meta .chip.solid {
+    background: var(--ink); color: var(--yellow); border-color: var(--ink);
+  }
+
+  /* === PROGRESS === */
+  .progress-track { height: 3px; background: rgba(26,26,26,0.08); }
+  .progress-bar { height: 100%; background: var(--ink); width: 0%; transition: width 300ms cubic-bezier(0.4,0,0.2,1); }
+
+  /* === STAGE === */
+  .stage {
+    flex: 1; position: relative; overflow: hidden;
+    min-height: calc(100vh - 58px - 80px);
+  }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 48px 24px;
+    opacity: 0; visibility: hidden;
+    transform: translateX(24px);
+    transition: opacity 300ms ease, transform 400ms cubic-bezier(0.4,0,0.2,1), visibility 300ms;
+    overflow-y: auto;
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: translateX(0); }
+  .slide.exit-left { transform: translateX(-24px); }
+  .slide .inner { max-width: 980px; margin: 0 auto; }
+
+  /* === TYPOGRAPHY === */
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700;
+    color: var(--ink); background: var(--yellow);
+    padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(26,26,26,0.08);
+  }
+  h1.slide-title {
+    font-size: clamp(36px, 5.2vw, 56px);
+    line-height: 1.08; letter-spacing: -0.02em;
+    margin: 0 0 18px; font-weight: 800;
+  }
+  h1.slide-title .hl { background: linear-gradient(transparent 58%, var(--yellow) 58%); padding: 0 4px; }
+  h2.slide-title {
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.12; letter-spacing: -0.015em;
+    margin: 0 0 16px; font-weight: 800;
+  }
+  .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-soft); max-width: 740px; margin: 0 0 26px; line-height: 1.5; }
+  h3 { font-size: 18px; margin: 22px 0 8px; letter-spacing: -0.005em; font-weight: 700; }
+  p { margin: 10px 0; max-width: 760px; }
+
+  /* === TITLE SLIDE === */
+  .title-slide { background: var(--yellow-wash); }
+  .title-slide .inner { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 58px - 80px - 96px); }
+  .title-hero {
+    display: inline-block; background: var(--yellow);
+    padding: 8px 16px; border-radius: 999px;
+    font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 24px; width: fit-content;
+  }
+  .title-slide .meta-row { display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .title-slide .meta-row .item { display: flex; align-items: center; gap: 8px; }
+  .title-slide .meta-row .icon-dot { width: 10px; height: 10px; background: var(--yellow); border-radius: 50%; }
+
+  /* === CARDS === */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .card.featured { border-color: var(--ink); background: var(--yellow-wash); }
+  .card .tag {
+    display: inline-block;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800;
+    background: var(--ink); color: var(--paper);
+    padding: 3px 8px; border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .card .tag.yellow { background: var(--yellow); color: var(--ink); }
+  .card h4 { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: none; }
+  .card .example {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 13px; color: var(--muted);
+  }
+
+  /* === BIG NUMBER STAT === */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; }
+  .stat {
+    background: var(--yellow); color: var(--ink);
+    border-radius: 14px; padding: 24px; border: 2px solid var(--ink);
+  }
+  .stat .big { font-size: 46px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
+  .stat .label { font-size: 14px; line-height: 1.4; font-weight: 500; }
+  .stat.inverse { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .stat.inverse .big { color: var(--yellow); }
+  .stat .source { font-size: 11px; margin-top: 10px; opacity: 0.7; }
+
+  /* === CALLOUT === */
+  .callout {
+    background: var(--yellow-soft);
+    border: 1px solid var(--yellow-deep);
+    border-left: 6px solid var(--ink);
+    padding: 16px 20px; border-radius: 10px;
+    margin: 18px 0; max-width: 760px;
+  }
+  .callout.warn { background: var(--warn-soft); border-color: var(--warn); border-left-color: var(--warn); }
+  .callout.ok { background: var(--ok-soft); border-color: var(--ok); border-left-color: var(--ok); }
+  .callout.danger { background: var(--danger-soft); border-color: var(--danger); border-left-color: var(--danger); }
+  .callout h5 {
+    margin: 0 0 6px;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800;
+    color: var(--ink);
+  }
+  .callout p { margin: 0; }
+
+  /* === CHIP GRID for attributes === */
+  .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; max-width: none; }
+  .chip {
+    background: var(--paper); border: 1px solid var(--ink);
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+  }
+  .chip.yellow { background: var(--yellow); }
+  .chip-grid .chip:nth-child(odd) { background: var(--yellow); }
+
+  /* === DO/DON'T === */
+  .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  @media (max-width: 700px) { .dodont { grid-template-columns: 1fr; } }
+  .dodont > div { padding: 18px; border-radius: 12px; border: 1.5px solid; }
+  .dodont .do { background: var(--ok-soft); border-color: var(--ok); }
+  .dodont .dont { background: var(--danger-soft); border-color: var(--danger); }
+  .dodont h5 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; }
+  .dodont .do h5 { color: var(--ok); }
+  .dodont .dont h5 { color: var(--danger); }
+  .dodont ul { padding-left: 20px; margin: 0; font-size: 14.5px; }
+  .dodont li { margin: 6px 0; }
+
+  /* === MITIGATION STEPS === */
+  .steps { display: grid; gap: 14px; margin: 20px 0; }
+  .step {
+    display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: flex-start;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .step .num {
+    width: 48px; height: 48px; border-radius: 12px; background: var(--yellow);
+    display: grid; place-items: center; font-weight: 900; font-size: 20px;
+    border: 2px solid var(--ink);
+  }
+  .step h4 { margin: 0 0 4px; font-size: 16.5px; font-weight: 700; }
+  .step p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  /* === TIMELINE / FUNNEL === */
+  .funnel { display: grid; gap: 10px; margin: 18px 0; }
+  .funnel .stage-row {
+    display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 18px;
+  }
+  .funnel .stage-row .marker {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--yellow); border: 2px solid var(--ink);
+    display: grid; place-items: center; font-weight: 900; font-size: 15px;
+  }
+  .funnel .stage-row h4 { margin: 0 0 2px; font-size: 15.5px; }
+  .funnel .stage-row p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+  /* === QUIZ === */
+  .quiz-slide .inner { max-width: 820px; }
+  .q-header {
+    display: flex; gap: 12px; align-items: center;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .q-header .badge { background: var(--yellow); color: var(--ink); padding: 5px 10px; border-radius: 6px; }
+  .scenario {
+    background: var(--yellow-wash);
+    border: 1px solid var(--yellow-deep);
+    border-left: 6px solid var(--ink);
+    padding: 16px 20px; border-radius: 10px; margin-bottom: 20px;
+    font-size: 15.5px; color: var(--ink);
+  }
+  .scenario b.label { display: block; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; margin-bottom: 4px; color: var(--muted); }
+  .prompt { font-weight: 700; font-size: 17px; margin-bottom: 14px; }
+  .options { display: grid; gap: 10px; }
+  label.option {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 10px;
+    cursor: pointer; background: var(--paper);
+    transition: border-color 120ms, background 120ms, transform 120ms;
+    font-size: 15px;
+  }
+  label.option:hover { border-color: var(--ink); background: var(--yellow-wash); }
+  label.option input { margin-top: 3px; accent-color: var(--ink); }
+  label.option .k { font-weight: 800; min-width: 22px; }
+  label.option.correct { border-color: var(--ok); background: var(--ok-soft); }
+  label.option.incorrect { border-color: var(--danger); background: var(--danger-soft); }
+  label.option.disabled { cursor: default; }
+  .feedback {
+    margin-top: 16px; padding: 16px 18px; border-radius: 10px;
+    display: none; font-size: 14.5px;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+  .feedback.incorrect { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+  .feedback b.label { display: block; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+  .feedback.correct b.label { color: var(--ok); }
+  .feedback.incorrect b.label { color: var(--danger); }
+
+  /* === RESULT === */
+  .result-panel { text-align: center; padding: 48px 24px; background: var(--yellow-wash); border: 2px solid var(--ink); border-radius: 20px; }
+  .result-panel .score-ring {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: conic-gradient(var(--yellow) 0deg, var(--line) 0deg);
+    display: grid; place-items: center; margin: 0 auto 20px;
+    border: 3px solid var(--ink);
+  }
+  .result-panel .score-ring .inner-circle {
+    width: 112px; height: 112px; background: var(--paper); border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .result-panel .score-ring .num { font-size: 36px; font-weight: 900; line-height: 1; }
+  .result-panel .score-ring .sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .result-panel h2 { margin: 0 0 8px; font-size: 30px; }
+  .result-panel p { margin: 0 auto 14px; max-width: 520px; }
+
+  /* === DECLARATION === */
+  .declaration { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-lg); }
+  .declaration h3 { margin-top: 0; font-size: 22px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  .form-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .form-row input {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--line); border-radius: 10px;
+    font-size: 15px; font-family: inherit; background: var(--paper);
+    transition: border-color 120ms;
+  }
+  .form-row input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--yellow-soft); }
+  .attest { margin: 18px 0; padding: 16px; background: var(--yellow-wash); border-radius: 10px; border: 1px solid var(--yellow-deep); }
+  .attest label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 14.5px; padding: 8px 0; }
+  .attest input[type="checkbox"] { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--ink); flex-shrink: 0; }
+
+  /* === CERTIFICATE === */
+  .certificate {
+    display: none;
+    background: var(--yellow-wash);
+    border: 3px solid var(--ink);
+    border-radius: 16px; padding: 32px;
+    text-align: center;
+    position: relative;
+    margin-top: 18px;
+  }
+  .certificate.show { display: block; }
+  .certificate::before, .certificate::after {
+    content: ""; position: absolute;
+    width: 48px; height: 48px; background: var(--yellow); border: 2px solid var(--ink);
+  }
+  .certificate::before { top: -1px; left: -1px; border-radius: 14px 0 14px 0; }
+  .certificate::after { bottom: -1px; right: -1px; border-radius: 14px 0 14px 0; }
+  .cert-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 800; margin-bottom: 8px; }
+  .cert-title { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 18px; }
+  .cert-row { margin: 8px 0; font-size: 15px; }
+  .cert-name { font-size: 26px; font-weight: 700; border-bottom: 2px solid var(--ink); display: inline-block; padding: 6px 40px; margin: 8px 0; }
+  .cert-footer { margin-top: 20px; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* === CONTROLS BAR === */
+  .controls {
+    position: sticky; bottom: 0; z-index: 30;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 14px 24px;
+  }
+  .controls .inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .dots { display: flex; gap: 6px; flex: 1; justify-content: center; flex-wrap: wrap; max-width: 600px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--line); cursor: pointer; transition: all 120ms;
+    border: 0; padding: 0;
+  }
+  .dot.active { background: var(--yellow); width: 28px; border-radius: 5px; }
+  .dot.visited { background: var(--muted); }
+  .dot:hover { background: var(--ink); }
+  .dot.active:hover { background: var(--yellow-deep); }
+
+  button.btn {
+    font-family: inherit; font-weight: 700; font-size: 14.5px;
+    padding: 11px 22px; border-radius: 999px;
+    cursor: pointer; border: 2px solid var(--ink);
+    transition: background 120ms, transform 120ms, box-shadow 120ms;
+  }
+  button.btn.primary { background: var(--yellow); color: var(--ink); }
+  button.btn.primary:hover { background: var(--yellow-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(255,213,74,0.4); }
+  button.btn.primary:active { transform: translateY(0); }
+  button.btn.primary:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; transform: none; box-shadow: none; }
+  button.btn.ghost { background: var(--paper); color: var(--ink); }
+  button.btn.ghost:hover { background: var(--yellow-wash); }
+  button.btn.ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+  button.btn.dark { background: var(--ink); color: var(--paper); }
+  button.btn.dark:hover { background: #000; transform: translateY(-1px); }
+
+  .controls .slide-count { font-size: 13px; font-weight: 600; color: var(--muted); min-width: 70px; text-align: center; }
+
+  /* Start CTA (big on title slide) */
+  .big-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: inherit; font-weight: 800; font-size: 17px;
+    background: var(--ink); color: var(--yellow);
+    padding: 16px 32px; border-radius: 999px; border: 0; cursor: pointer;
+    margin-top: 24px;
+    transition: transform 120ms, box-shadow 120ms;
+  }
+  .big-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.25); }
+  .big-cta .arrow { transition: transform 200ms; }
+  .big-cta:hover .arrow { transform: translateX(4px); }
+
+  /* Keyboard hint */
+  .kbd-hint { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .kbd { display: inline-block; font-family: monospace; background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+
+  /* Smooth entrance animations */
+  .slide.active .inner > * {
+    animation: riseIn 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .slide.active .inner > *:nth-child(1) { animation-delay: 0ms; }
+  .slide.active .inner > *:nth-child(2) { animation-delay: 60ms; }
+  .slide.active .inner > *:nth-child(3) { animation-delay: 120ms; }
+  .slide.active .inner > *:nth-child(4) { animation-delay: 180ms; }
+  .slide.active .inner > *:nth-child(5) { animation-delay: 240ms; }
+  .slide.active .inner > *:nth-child(6) { animation-delay: 300ms; }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Print mode */
+  @media print {
+    header.topbar, .controls { display: none; }
+    .stage { overflow: visible; }
+    .slide { position: static; opacity: 1; visibility: visible; transform: none; page-break-after: always; min-height: 0; padding: 30px 20px; }
+    .slide .inner .inner > * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M319.348 148.121C317.743 111.712 288.24 82.1251 251.778 80.3463C233.928 79.4682 217.426 85.1761 204.493 95.2297C201.731 97.38 197.813 97.38 195.041 95.2297C182.108 85.1648 165.606 79.4682 147.756 80.3463C111.294 82.1251 81.7912 111.723 80.1634 148.132C79.3663 166.055 85.2264 182.582 95.4759 195.484C97.6874 198.276 97.6874 202.25 95.4759 205.031C85.2264 217.944 79.3663 234.46 80.1634 252.383C81.7799 288.792 111.271 318.379 147.745 320.169C165.594 321.047 182.097 315.339 195.029 305.286C197.791 303.135 201.709 303.135 204.482 305.286C217.414 315.339 233.917 321.036 251.766 320.169C288.229 318.39 317.731 288.792 319.348 252.383C320.145 234.46 314.285 217.933 304.035 205.031C301.824 202.239 301.824 198.265 304.035 195.484C314.285 182.594 320.145 166.055 319.348 148.132V148.121ZM286.949 203.579C301.914 217.584 309.604 239.256 303.721 262.324C298.501 282.724 282.391 298.801 261.96 304.002C238.834 309.879 217.134 302.201 203.101 287.239C201.294 285.314 198.251 285.314 196.444 287.239C182.411 302.19 160.711 309.879 137.585 304.002C117.142 298.812 101.033 282.724 95.8239 262.324C89.9301 239.256 97.6313 217.595 112.596 203.579C114.527 201.778 114.527 198.738 112.596 196.937C97.6313 182.931 89.9414 161.259 95.8239 138.191C101.044 117.791 117.154 101.714 137.585 96.5131C160.711 90.6363 182.411 98.3144 196.444 113.277C198.251 115.202 201.294 115.202 203.101 113.277C217.134 98.3257 238.834 90.6363 261.96 96.5131C282.403 101.703 298.512 117.791 303.721 138.191C309.615 161.259 301.914 182.931 286.949 196.937C285.018 198.738 285.018 201.778 286.949 203.579Z" fill="#28030F"/>
+          <path d="M251.488 116.317C239.252 116.317 228.486 122.497 221.975 133.26C216.833 141.749 213.465 151.161 212.387 170.322C212.152 174.488 208.739 177.764 204.574 177.82C203.014 177.843 201.419 177.854 199.758 177.854C198.097 177.854 196.491 177.854 194.942 177.82C190.777 177.764 187.353 174.488 187.129 170.322C186.051 151.15 182.672 141.738 177.541 133.26C171.019 122.497 160.264 116.317 148.028 116.317C133.692 116.317 117.639 129.286 117.639 146.635C117.639 160.967 124.801 173.497 137.284 180.984C149.184 188.122 163.778 192.546 199.769 192.546C235.76 192.546 250.354 188.122 262.254 180.984C274.738 173.497 281.9 160.978 281.9 146.635C281.9 129.286 265.858 116.317 251.511 116.317H251.488ZM144.828 168.397C133.939 161.867 132.322 151.96 132.322 146.646C132.322 138.225 140.933 131.02 147.994 131.02C155.055 131.02 161.017 134.42 164.912 140.871C168.931 147.524 171.592 155.259 172.456 171.887C172.579 174.409 170.379 176.402 167.876 176.03C155.684 174.229 149.723 171.336 144.84 168.409H144.828V168.397ZM254.643 168.397C249.759 171.336 243.787 174.229 231.607 176.019C229.103 176.379 226.903 174.387 227.026 171.876C227.891 155.259 230.54 147.513 234.57 140.86C238.466 134.42 244.315 131.009 251.488 131.009C258.662 131.009 267.16 138.225 267.16 146.635C267.16 151.96 265.532 161.856 254.654 168.386L254.643 168.397Z" fill="#28030F"/>
+          <path d="M148.037 284.187C160.274 284.187 171.04 278.006 177.551 267.244C182.692 258.755 186.06 249.343 187.138 230.182C187.374 226.016 190.786 222.74 194.951 222.684C196.512 222.661 198.106 222.65 199.767 222.65C201.429 222.65 203.023 222.65 204.583 222.684C208.748 222.74 212.172 226.016 212.397 230.182C213.474 249.354 216.853 258.766 221.984 267.244C228.506 278.006 239.261 284.187 251.497 284.187C265.833 284.187 281.887 271.218 281.887 253.869C281.887 239.537 274.724 227.007 262.241 219.52C250.341 212.382 235.747 207.958 199.756 207.958C163.765 207.958 149.171 212.382 137.271 219.52C124.788 227.007 117.625 239.526 117.625 253.869C117.625 271.218 133.668 284.187 148.015 284.187H148.037ZM254.697 232.107C265.586 238.636 267.203 248.544 267.203 253.858C267.203 262.279 258.592 269.484 251.531 269.484C244.47 269.484 238.509 266.084 234.613 259.633C230.594 252.979 227.934 245.234 227.069 228.617C226.946 226.095 229.146 224.102 231.65 224.474C243.841 226.275 249.802 229.168 254.686 232.095H254.697V232.107ZM144.883 232.107C149.766 229.168 155.738 226.275 167.919 224.485C170.422 224.125 172.622 226.117 172.499 228.628C171.635 245.245 168.985 252.991 164.955 259.644C161.059 266.084 155.211 269.507 148.037 269.507C140.864 269.507 132.365 262.29 132.365 253.88C132.365 248.555 133.993 238.659 144.871 232.129H144.883V232.107Z" fill="#28030F"/>
+        </svg>
+      </span>
+      <span class="wordmark">Heidi</span><small>Interviewer Enablement</small>
+    </div>
+    <div class="topbar-meta">
+      <span class="chip">~20 min</span>
+      <span class="chip solid" id="chipProgress">0% complete</span>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="stage" id="stage">
+
+  <!-- ============ SLIDE 0, TITLE ============ -->
+  <section class="slide title-slide active" data-slide="0">
+    <div class="inner">
+      <span class="title-hero">Interviewer Training Module</span>
+      <h1 class="slide-title">Interviewing <span class="hl">without bias.</span></h1>
+      <p class="lede">A mandatory 20-minute module for every Heidi interviewer.</p>
+      <div>
+        <button class="big-cta" onclick="goToSlide(1)">Start module <span class="arrow">→</span></button>
+      </div>
+      <div class="meta-row">
+        <div class="item"><span class="icon-dot"></span> 8 chapters</div>
+        <div class="item"><span class="icon-dot"></span> 5-question scenario quiz</div>
+        <div class="item"><span class="icon-dot"></span> Interviewer declaration</div>
+        <div class="item"><span class="icon-dot"></span> ~20 minutes</div>
+      </div>
+      <div class="kbd-hint">Tip: use <span class="kbd">→</span> and <span class="kbd">←</span> arrow keys to navigate.</div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 1 ,  WHY IT MATTERS (merged) ============ -->
+  <section class="slide" data-slide="1">
+    <div class="inner">
+      <span class="eyebrow">Chapter 1 · Why it matters</span>
+      <h2 class="slide-title">Every hire shapes the team. Don't let unconscious bias get in the way.</h2>
+      <p class="lede">Unconscious bias is the set of automatic mental shortcuts your brain uses to make fast judgements about people, often based on name, accent, age, gender, appearance or background. These shortcuts operate outside conscious awareness and frequently contradict our stated values.</p>
+
+      <div class="card-grid">
+        <div class="card featured">
+          <span class="tag yellow">System 1</span>
+          <h4>Fast. Automatic. Pattern-based.</h4>
+          <p>What takes over in high-pressure, time-boxed, conversational settings, exactly like an interview. It's where your gut feeling lives.</p>
+        </div>
+        <div class="card">
+          <span class="tag">System 2</span>
+          <h4>Slow. Deliberate. Evidence-based.</h4>
+          <p>What you need for a fair hiring decision. Scoring a candidate against a rubric, writing down what they said, checking for disconfirming evidence, all System 2 work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2 · THE LEGAL REALITY (all AU jurisdictions) ============ -->
+  <section class="slide" data-slide="2">
+    <div class="inner">
+      <span class="eyebrow">Chapter 2 · The legal reality</span>
+      <h2 class="slide-title">The legal reality in Australia.</h2>
+      <p class="lede">Under the Fair Work Act 2009, each state and territory equal opportunity or anti-discrimination act, and federal anti-discrimination law, employers <b>and individual interviewers</b> can both be personally liable for unlawful discrimination in recruitment, even when it is unintentional.</p>
+
+      <div class="callout warn">
+        <h5>What this means for you as an interviewer</h5>
+        <p>Every state and territory in Australia prohibits discrimination in recruitment. You can be personally named as a respondent in a complaint if your questions, notes, or decisions are unlawful, even if well-intentioned. Good intentions are not a legal defence. Structure and documentation are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 3, BIASES 1/3 ============ -->
+  <section class="slide" data-slide="3">
+    <div class="inner">
+      <span class="eyebrow">Chapter 3 · Common biases (1 of 3)</span>
+      <h2 class="slide-title">The ones that feel like instinct.</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Affinity / similarity bias</span>
+          <h4>"They feel like one of us"</h4>
+          <p>Favouring candidates who share your background, school, hobbies, or personality.</p>
+          <div class="example">You rate the candidate higher because they also rowed at uni, play the same sport, or went to the same school.</div>
+        </div>
+        <div class="card">
+          <span class="tag">Confirmation bias</span>
+          <h4>"I knew within 30 seconds"</h4>
+          <p>Forming an early impression then asking questions that confirm it while ignoring contradicting evidence.</p>
+          <div class="example">A polished intro makes you decide the candidate is strong, so you go easier on their weak answers.</div>
+        </div>
+        <div class="card">
+          <span class="tag">Halo &amp; horns</span>
+          <h4>"One great thing makes everything great"</h4>
+          <p>Letting one standout trait (or flaw) colour your rating of unrelated competencies.</p>
+          <div class="example">They worked at a well-known tech company, so you assume their judgement must also be strong.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4, BIASES 2/3 ============ -->
+  <section class="slide" data-slide="4">
+    <div class="inner">
+      <span class="eyebrow">Chapter 3 · Common biases (2 of 3)</span>
+      <h2 class="slide-title">The ones that hide in comparison.</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Anchoring bias</span>
+          <h4>"The first candidate set the bar"</h4>
+          <p>Using your first candidate or first impression as the reference point against which all others are measured.</p>
+          <div class="example">The first applicant answered brilliantly, so every following answer sounds mediocre by comparison.</div>
+        </div>
+        <div class="card">
+          <span class="tag">Attribution bias</span>
+          <h4>"Their success was luck, mine was skill"</h4>
+          <p>Attributing others' behaviour to personality while attributing your own to circumstance.</p>
+          <div class="example">You conclude a career gap reflects poor work ethic, without considering caring responsibilities, health or study.</div>
+        </div>
+        <div class="card">
+          <span class="tag">Contrast effect</span>
+          <h4>Comparing to candidates, not the rubric</h4>
+          <p>Rating candidates up or down based on whoever came before them, not the role criteria.</p>
+          <div class="example">After a disappointing interview, you rate the next average candidate as strong by comparison.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 5, BIASES 3/3 ============ -->
+  <section class="slide" data-slide="5">
+    <div class="inner">
+      <span class="eyebrow">Chapter 3 · Common biases (3 of 3)</span>
+      <h2 class="slide-title">The ones tied to identity.</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Name / accent bias</span>
+          <h4>Judgement before the first word</h4>
+          <p>Assumptions based on a candidate's name, accent or English fluency, not relevant to the genuine requirements.</p>
+          <div class="example">Mentally downgrading a candidate for an unfamiliar accent, even though the role doesn't require public speaking.</div>
+        </div>
+        <div class="card">
+          <span class="tag">Gender &amp; maternal bias</span>
+          <h4>Assumptions about caring responsibilities</h4>
+          <p>Assuming women (especially mothers) will be less available, less committed, or less suited to demanding work.</p>
+          <div class="example">Asking a female candidate about kids, or assuming a father has more availability than a mother.</div>
+        </div>
+        <div class="card">
+          <span class="tag">Age bias</span>
+          <h4>"Too junior" / "set in their ways"</h4>
+          <p>Assuming younger candidates lack maturity or older candidates can't learn new tools or adapt.</p>
+          <div class="example">Rejecting a 55-year-old for a startup role because you assume they "won't fit the culture".</div>
+        </div>
+        <div class="card">
+          <span class="tag">Beauty / presentation bias</span>
+          <h4>Judgement by appearance</h4>
+          <p>Favouring candidates who are conventionally attractive, polished, or dressed in a familiar style.</p>
+          <div class="example">A neurodivergent candidate who avoids eye contact is scored lower on "confidence" despite strong content answers.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 6, FUNNEL / WHERE BIAS APPEARS ============ -->
+  <section class="slide" data-slide="6">
+    <div class="inner">
+      <span class="eyebrow">Chapter 4 · The interview funnel</span>
+      <h2 class="slide-title">Where bias sneaks in.</h2>
+      <p class="lede">Bias isn't one event, it shows up across the whole funnel. Here's where to watch for it:</p>
+      <div class="funnel">
+        <div class="stage-row"><div class="marker">1</div><div><h4>CV / resume review</h4><p>Non-Anglo names receive fewer callbacks; employment gaps judged more harshly for women (Correll, Benard &amp; Paik, 2007, Stanford).</p></div></div>
+        <div class="stage-row"><div class="marker">2</div><div><h4>First 30 seconds</h4><p>Interviewer ratings made in the first few seconds correlate strongly with final ratings, the rest of the interview often just confirms the snap judgement (Ambady &amp; Rosenthal, 1992).</p></div></div>
+        <div class="stage-row"><div class="marker">3</div><div><h4>Question framing</h4><p>Asking different candidates different questions, or tougher follow-ups to some, makes fair comparison impossible.</p></div></div>
+        <div class="stage-row"><div class="marker">4</div><div><h4>Note-taking</h4><p>Notes like "strong communicator" or "not a culture fit" record your impression, not the evidence. Bias hides in vague notes.</p></div></div>
+        <div class="stage-row"><div class="marker">5</div><div><h4>Debrief / decision meeting</h4><p>The loudest voice or the hiring manager's early opinion can anchor the whole panel. Scoring independently before discussion protects against this.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 7 · PROTECTED ATTRIBUTES (Fair Work Act, national) ============ -->
+  <section class="slide" data-slide="7">
+    <div class="inner">
+      <span class="eyebrow">Chapter 5 · Protected attributes</span>
+      <h2 class="slide-title">Protected attributes under Australian law.</h2>
+      <p class="lede">Section 351 of the Fair Work Act (2009) prohibits adverse action, including in recruitment, based on any of the following attributes.</p>
+
+      <div class="chip-grid">
+        <span class="chip">Race</span>
+        <span class="chip">Colour</span>
+        <span class="chip">Sex</span>
+        <span class="chip">Sexual orientation</span>
+        <span class="chip">Gender identity</span>
+        <span class="chip">Intersex status</span>
+        <span class="chip">Pregnancy</span>
+        <span class="chip">Breastfeeding</span>
+        <span class="chip">Marital status</span>
+        <span class="chip">Family or carer's responsibilities</span>
+        <span class="chip">Age</span>
+        <span class="chip">Physical or mental disability</span>
+        <span class="chip">Religion</span>
+        <span class="chip">Political opinion</span>
+        <span class="chip">National extraction</span>
+        <span class="chip">Social origin</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 8, DO / DON'T QUESTIONS ============ -->
+  <section class="slide" data-slide="8">
+    <div class="inner">
+      <span class="eyebrow">Chapter 5 · Questions at interview</span>
+      <h2 class="slide-title">Focus on the job. Not the person's identity.</h2>
+      <p class="lede">Even informal chit-chat can form the basis of a discrimination complaint if it seeks information on a protected attribute. The rule: if a question isn't about the genuine requirements of the role, don't ask it.</p>
+      <div class="dodont">
+        <div class="do">
+          <h5>Use, focus on the job</h5>
+          <ul>
+            <li>"This role sometimes requires after-hours work, are you able to meet that requirement?"</li>
+            <li>"Tell me about a time you had to deliver under a tight deadline."</li>
+            <li>"Are there any reasonable adjustments that would help you participate fully in the interview?"</li>
+            <li>"What part of this role excites you most?"</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h5>Avoid, legal risk</h5>
+          <ul>
+            <li>"Do you have children?" / "Are you planning to?"</li>
+            <li>"Where are you originally from?"</li>
+            <li>"How old are you?" / "When did you finish school?"</li>
+            <li>"Will your religion affect your availability?"</li>
+            <li>"Are you married / planning to get married?"</li>
+            <li>"Do you have any health conditions we should know about?"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 9 · MOVES THAT REDUCE BIAS (merged Ch 6 + Ch 7, Heidi context) ============ -->
+  <section class="slide" data-slide="9">
+    <div class="inner">
+      <span class="eyebrow">Chapter 6 · Moves that reduce bias</span>
+      <h2 class="slide-title">How we do it at Heidi.</h2>
+      <p class="lede">Each move below is backed by research and already built into the Heidi hiring process.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><h4>Interview against the role scorecard</h4><p>Same competencies, same rubric, same scoring for every candidate on the role. Do not invent new competencies mid-interview or swap in your own pet signals. Structured interviewing is roughly twice as predictive of job performance as unstructured.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h4>Score evidence, not impression</h4><p>Your Ashby score is an evidence record. Write what the candidate said or did in their own words. AI scribes capture the transcript so your notes are recoverable and reviewable. If you cannot point to evidence for a rating, mark the competency insufficient evidence rather than relying on a feeling.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h4>Submit your feedback before the debrief</h4><p>Submit in Ashby before the decision meeting. This prevents anchoring on whoever speaks first, loudest, or most senior, and it is the single highest-leverage discipline the panel has.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h4>Slow down the snap judgement</h4><p>First impressions correlate strongly with final ratings. If a strong like or dislike forms in the first two minutes, name it to yourself ("that is affinity bias") and deliberately design a question to disconfirm your impression.</p></div></div>
+        <div class="step"><div class="num">5</div><div><h4>Run the attribute-swap test before you lock your score</h4><p>Ask: would I write the same score and the same note if this candidate's name, accent, age, gender, or CV brands were different? If you hesitate, rewrite the note with evidence only. This is a personal cross-check, not a substitute for the rubric.</p></div></div>
+        <div class="step"><div class="num">6</div><div><h4>Use decision meetings to surface weak evidence, not bury it</h4><p>The Heidi decision meeting is designed for advocacy. If "culture fit" surfaces, decompose it into <b>values alignment</b> (evidence against one of Heidi's specific values) or <b>specific behavioural concerns</b> (what exactly did they say or do?). If you cannot translate it into one of those, it does not count as a reason.</p></div></div>
+        <div class="step"><div class="num">7</div><div><h4>The bar raiser is non-negotiable</h4><p>Every hire goes through a bar raiser. Their job is to advocate for the standard, including calling out weakly-evidenced decisions and bias hiding in "culture fit" language. If you disagree with the bar raiser, that is a healthy signal.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ SLIDE 11, QUIZ INTRO ============ -->
+  <section class="slide" data-slide="10">
+    <div class="inner" style="text-align:center;">
+      <span class="eyebrow">Chapter 7 · Knowledge check</span>
+      <h2 class="slide-title">Five scenarios. Four correct to pass.</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto;">Each question is a real-world interview moment. Pick the answer you think is best, you'll get instant feedback and can re-try. You need 4 of 5 to unlock the declaration of completion.</p>
+      <div style="margin-top:28px;">
+        <button class="btn primary" style="font-size:16px;padding:14px 28px;" onclick="goToSlide(11)">Start the quiz →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 11, Q1 SNAP JUDGEMENT + HALO ============ -->
+  <section class="slide quiz-slide" data-slide="11" data-quiz="1" data-correct="c">
+    <div class="inner">
+      <div class="q-header"><span class="badge">Question 1 of 5</span> <span>Gut vs evidence</span></div>
+      <div class="scenario"><b class="label">Scenario</b>You have just finished a back-to-back interview loop for a Senior PM role. Candidate A was articulate and confident, answered quickly, and you left feeling "this person has senior presence". Candidate B paused often before answering, seemed less polished, and you felt impatient in real time. An hour later, when you review your Ashby notes, Candidate B's answers actually contain more concrete evidence against the product-sense and decision-making competencies. Your gut still says A is stronger. The decision meeting is tomorrow.</div>
+      <div class="prompt">What is the most appropriate action before submitting your Ashby scorecard?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="a"><div><span class="k">A.</span> Score both candidates on your real-time impression. First reactions are data too, and revising scores an hour later lets bias creep in from the other direction.</div></label>
+        <label class="option"><input type="radio" name="q1" value="b"><div><span class="k">B.</span> Downgrade Candidate A by one point to correct for your warm feelings, and upgrade Candidate B by one point to compensate. Awareness of bias means you should deliberately counterbalance it.</div></label>
+        <label class="option"><input type="radio" name="q1" value="c"><div><span class="k">C.</span> Score each competency on the evidence your notes actually show, even if the final scores contradict your real-time gut. Flag the gap between your initial impression and the evidence-based score in the scorecard so the panel can discuss it.</div></label>
+        <label class="option"><input type="radio" name="q1" value="d"><div><span class="k">D.</span> Keep your overall ratings the same but add a note in Ashby saying you felt more warmth toward Candidate A, so the panel can account for it in their own weighting.</div></label>
+      </div>
+      <div class="feedback" id="fb-1"></div>
+      <template id="tpl-fb-1-correct"><b class="label">Correct</b>Structured interviewing is about scoring evidence, not feelings. When real-time impression and evidence-based scoring diverge, the evidence wins, that is the point of taking notes. Flagging the gap (rather than hiding it) lets the panel engage with the divergence explicitly. Option A is the most common way halo and affinity bias hide in senior-role interviews ("she was articulate" quietly becomes "strong communication" in the rubric). Option B replaces one bias with another. Option D pushes your responsibility onto the panel.</template>
+      <template id="tpl-fb-1-incorrect"><b class="label">Not quite</b>Option C is correct. The job of the scorecard is to capture evidence, not impression. When your real-time gut and your notes diverge, the notes win, you took them precisely for this moment. Option A is the most common way halo and affinity bias hide in senior-role interviews. Option B overcorrects, which is just replacement bias. Option D preserves the biased score and outsources the correction to others, which is not your call to make.</template>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 12, Q2 PROTECTED ATTRIBUTES ============ -->
+  <section class="slide quiz-slide" data-slide="12" data-quiz="2" data-correct="b">
+    <div class="inner">
+      <div class="q-header"><span class="badge">Question 2 of 5</span> <span>Protected attributes at interview</span></div>
+      <div class="scenario"><b class="label">Scenario</b>A candidate for a Clinical Lead role mentions in small talk at the start of the interview that she has "just come back from maternity leave and is excited to get back into work". You did not ask. The interview goes well and she scores strongly against the rubric. At the end, her last question is: "Just to check, does this role involve much after-hours work? I am trying to plan childcare."</div>
+      <div class="prompt">What is the most appropriate response, and what do you record in Ashby?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="a"><div><span class="k">A.</span> Answer honestly about the role's typical hours, explain that Heidi cannot treat her differently for having children, and tell her she should raise any childcare questions after she receives an offer so they do not affect the decision.</div></label>
+        <label class="option"><input type="radio" name="q2" value="b"><div><span class="k">B.</span> Answer the question factually about the role's requirements as they apply to every candidate. Do not record her mention of maternity leave or her childcare question in your Ashby notes. Score her only on the rubric competencies.</div></label>
+        <label class="option"><input type="radio" name="q2" value="c"><div><span class="k">C.</span> Thank her for being upfront, tell her the role requires occasional evening work, and ask her how she plans to manage that with her family responsibilities so you can assess fit for the demands of the role.</div></label>
+        <label class="option"><input type="radio" name="q2" value="d"><div><span class="k">D.</span> Answer the question factually and add a neutral note in Ashby that the candidate has caring responsibilities, so the panel can weigh availability transparently when making the decision.</div></label>
+      </div>
+      <div class="feedback" id="fb-2"></div>
+      <template id="tpl-fb-2-correct"><b class="label">Correct</b>Describe the role's actual requirements, the same way you would for every candidate, and keep protected-attribute information (family or carer's responsibilities, pregnancy, breastfeeding) out of the decision record. Under the Fair Work Act 2009 (Cth) s.351, adverse action because of family responsibilities is unlawful. Options C and D both explicitly bring a protected attribute into the hiring decision. Option A has the right instinct but patronises the candidate and still leaves the information sitting in your head when you score.</template>
+      <template id="tpl-fb-2-incorrect"><b class="label">Not quite</b>Option B is correct. Answer the question in terms of the genuine requirements of the role (the same answer you would give any candidate), and do not record her maternity leave or childcare comment in Ashby. Options C and D both bring family or carer's responsibilities (a Fair Work Act s.351 protected attribute) into the hiring decision. Option A tells her to defer the question, which is awkward and still leaves you holding the information while you score.</template>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 13, Q3 DECISION MEETING / ANCHORING ============ -->
+  <section class="slide quiz-slide" data-slide="13" data-quiz="3" data-correct="c">
+    <div class="inner">
+      <div class="q-header"><span class="badge">Question 3 of 5</span> <span>Decision meeting facilitation</span></div>
+      <div class="scenario"><b class="label">Scenario</b>You are the bar raiser in a decision meeting for a Senior Engineer role. The hiring manager opens with: "I have a strong gut feeling on this one. Their technical answers were good but something feels off, I just do not think they are a culture fit." The other two interviewers nod and seem ready to agree. You scored the candidate above the bar. The panel is looking to you.</div>
+      <div class="prompt">What is the most appropriate next action?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="a"><div><span class="k">A.</span> Defer to the hiring manager. They will own the team performance risk and culture-fit judgements are legitimately within their authority.</div></label>
+        <label class="option"><input type="radio" name="q3" value="b"><div><span class="k">B.</span> Quietly change your vote to "no hire" to keep the outcome consistent, then raise the process concern with People Ops offline so you do not derail the meeting.</div></label>
+        <label class="option"><input type="radio" name="q3" value="c"><div><span class="k">C.</span> Pause the meeting and ask each interviewer, including the hiring manager, to point to one specific behaviour or quote that evidences the "culture fit" concern, or to translate it into a values-alignment gap. If no one can, note that the decision is being made without evidence.</div></label>
+        <label class="option"><input type="radio" name="q3" value="d"><div><span class="k">D.</span> Accept the "culture fit" concern but push to proceed with the hire anyway, on the basis that a weakly-evidenced "no hire" is worse than a bad hire and fair process matters more than the specific outcome.</div></label>
+      </div>
+      <div class="feedback" id="fb-3"></div>
+      <template id="tpl-fb-3-correct"><b class="label">Correct</b>The bar raiser's job is to advocate for the standard, not to defer, not to trade votes, and not to dodge. "Culture fit" without behavioural evidence or a values-alignment gap is one of the highest-risk phrases in interviewing, and the fix is to return the conversation to evidence. A single calibrated question usually resets the room. Option A defers; Option B substitutes politics for process; Option D accepts an evidence-free rejection rather than challenging it.</template>
+      <template id="tpl-fb-3-incorrect"><b class="label">Not quite</b>Option C is correct. As bar raiser your role is not to argue for a specific outcome (A, D) or trade votes (B), it is to force the conversation back to evidence. "Culture fit" without a specific behaviour or a values-alignment gap is precisely where bias hides in debriefs. Asking the panel to translate the concern into something concrete is the single highest-leverage move you can make.</template>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 14, Q4 PRESTIGE HALO ============ -->
+  <section class="slide quiz-slide" data-slide="14" data-quiz="4" data-correct="c">
+    <div class="inner">
+      <div class="q-header"><span class="badge">Question 4 of 5</span> <span>Prestige halo</span></div>
+      <div class="scenario"><b class="label">Scenario</b>You are rating two Staff Engineer candidates. Candidate A came from Atlassian and Canva; their interview answers were solid but not sparkling, and their take-home had a subtle concurrency bug. Candidate B came from two unknown Brisbane startups and is self-taught; their answers were sharper on first-principles reasoning, and their take-home handled the same concurrency edge case cleanly. Your notes support B on every rubric competency. You still find yourself wanting to rate A higher on "technical judgement" because "the bug was probably nerves, look at the Atlassian pedigree".</div>
+      <div class="prompt">Which response most reliably guards against what your gut is doing?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="a"><div><span class="k">A.</span> Weight Candidate A's CV lightly in the technical judgement score. Brand experience correlates with performance, and discarding it entirely is the opposite bias.</div></label>
+        <label class="option"><input type="radio" name="q4" value="b"><div><span class="k">B.</span> Mark Candidate A down to match Candidate B's evidence-based rating. If the evidence supports B, you should actively correct downward on A to restore fairness between them.</div></label>
+        <label class="option"><input type="radio" name="q4" value="c"><div><span class="k">C.</span> Score both candidates on the evidence in your interview notes and the take-home result only. Recognise the "probably nerves" story as a post-hoc rationalisation you are using to excuse an evidence gap on Candidate A, which is the halo effect at work.</div></label>
+        <label class="option"><input type="radio" name="q4" value="d"><div><span class="k">D.</span> Before finalising, ask another interviewer to review both take-homes blind and form an independent view, so you can cross-check your own gut against a second opinion.</div></label>
+      </div>
+      <div class="feedback" id="fb-4"></div>
+      <template id="tpl-fb-4-correct"><b class="label">Correct</b>When one standout trait (the Atlassian pedigree) colours your rating of unrelated competencies, that is the halo effect. The fix is the same as always: score each competency against the rubric using evidence from this interview only. Option A dresses up the halo as "weighting signal". Option B is overcorrection. Option D shifts the work rather than doing it, and is not a substitute for disciplined scoring.</template>
+      <template id="tpl-fb-4-incorrect"><b class="label">Not quite</b>Option C is correct. The "probably nerves" story is a rationalisation that lets prestige substitute for evidence, and that is the halo effect. Score both candidates against the rubric using only the evidence from this interview and the take-home. Option A preserves the halo under a rational-sounding label. Option B overcorrects into replacement bias. Option D outsources the decision rather than making it.</template>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 15, Q5 REASONABLE ADJUSTMENTS ============ -->
+  <section class="slide quiz-slide" data-slide="15" data-quiz="5" data-correct="b">
+    <div class="inner">
+      <div class="q-header"><span class="badge">Question 5 of 5</span> <span>Reasonable adjustments</span></div>
+      <div class="scenario"><b class="label">Scenario</b>At the start of an interview for a Senior Product Manager role, a candidate discloses ADHD and asks for two adjustments: short pauses if needed, and the question prompts visible on screen as a written reference. You agree. During the interview, the candidate takes three pauses of about 20 seconds, re-reads a prompt before each answer, and delivers well-structured, evidence-rich responses. In the debrief, another interviewer says: "Look, the content was great, but a PM has to think quickly in meetings. I am just not sure this is the right pace for Heidi."</div>
+      <div class="prompt">What is the most appropriate response in the debrief?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="a"><div><span class="k">A.</span> Agree to add a "pace under pressure" concern to the Ashby scorecard, but propose waiting until the case study round before making a final call.</div></label>
+        <label class="option"><input type="radio" name="q5" value="b"><div><span class="k">B.</span> Push back and point out that the pauses and on-screen prompts were reasonable adjustments we agreed to. Using them as evidence against "pace" would likely constitute disability discrimination under the Disability Discrimination Act 1992 (Cth) and Fair Work Act 2009 s.351. Ask the other interviewer to score the substance of the answers, not the length of time taken.</div></label>
+        <label class="option"><input type="radio" name="q5" value="c"><div><span class="k">C.</span> Acknowledge that "pace" might matter for PMs, but agree not to mark it down this round since we granted the adjustments. Flag for the next round that "pace" should be assessed separately, without adjustments, so the panel can get a clean read.</div></label>
+        <label class="option"><input type="radio" name="q5" value="d"><div><span class="k">D.</span> Ask the candidate in a follow-up whether they would still need the adjustments in on-the-job meetings, so the panel can assess whether their working style is a fit for the role.</div></label>
+      </div>
+      <div class="feedback" id="fb-5"></div>
+      <template id="tpl-fb-5-correct"><b class="label">Correct</b>Reasonable adjustments are not a discount. Once granted, you must score the substance of the performance, not the form affected by the adjustment. Scoring "pace" against a candidate who used agreed thinking-time is direct disability discrimination under both the Disability Discrimination Act 1992 and Fair Work Act 2009 s.351. Option A lets the concern persist in the record. Option C is the same discrimination in a later round. Option D probes a protected attribute as a hiring factor.</template>
+      <template id="tpl-fb-5-incorrect"><b class="label">Not quite</b>Option B is correct. Adjustments are not a discount, and penalising a candidate for using an adjustment you granted is direct disability discrimination under the Disability Discrimination Act 1992 (Cth) and Fair Work Act 2009 s.351. The substance of the candidate's answers is what you score. Option A admits the concern into the record; Option C pushes the same discrimination into a later round; Option D probes the candidate's condition as a hiring factor.</template>
+    </div>
+  </section>
+
+
+  <!-- ============ SLIDE 18, RESULT ============ -->
+  <section class="slide" data-slide="16">
+    <div class="inner">
+      <div class="result-panel">
+        <div class="score-ring" id="scoreRing">
+          <div class="inner-circle">
+            <div>
+              <div class="num" id="scoreNum">0/5</div>
+              <div class="sub" id="scoreSub">Score</div>
+            </div>
+          </div>
+        </div>
+        <h2 id="resultTitle">Your result</h2>
+        <p id="resultMessage">Answer all five questions to see your result.</p>
+        <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn ghost" onclick="retakeQuiz()">Retake quiz</button>
+          <button class="btn primary" id="toDeclBtn" onclick="goToSlide(17)" disabled>Continue to declaration →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 19, DECLARATION ============ -->
+  <section class="slide" data-slide="17">
+    <div class="inner">
+      <span class="eyebrow">Chapter 8 · Declaration of Completion</span>
+      <h2 class="slide-title">Declaration of Completion.</h2>
+      <p class="lede">By signing below, you confirm you have completed the module and understand your obligations as an interviewer at Heidi Health.</p>
+
+      <div class="declaration">
+        <h3>Interviewer declaration</h3>
+        <div class="form-row">
+          <div><label for="declName">Full name</label><input type="text" id="declName" placeholder="e.g. Jane Citizen" autocomplete="name"></div>
+          <div><label for="declEmail">Work email</label><input type="email" id="declEmail" placeholder="you@heidihealth.com" autocomplete="email"></div>
+        </div>
+        <div class="form-row">
+          <div><label for="declDate">Date</label><input type="date" id="declDate"></div>
+          <div></div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn primary" id="submitDeclaration" disabled>Sign and complete</button>
+          <button class="btn ghost" id="printCert" style="display:none;">Print / save certificate</button>
+          <span id="submitStatus" style="font-size:13px; color:var(--muted);"></span>
+        </div>
+
+        <div class="certificate" id="certificate">
+          <div class="cert-eyebrow">Certificate of completion</div>
+          <div class="cert-title">Interviewing Without Bias</div>
+          <div class="cert-row">This certifies that</div>
+          <div class="cert-name" id="certName">,</div>
+          <div class="cert-row">completed the module and signed the interviewer declaration on</div>
+          <div class="cert-row"><b id="certDate">,</b></div>
+          <div class="cert-row" style="margin-top:14px; font-size:13px; color:var(--muted);">Quiz score: <span id="certScore">,</span></div>
+          <div class="cert-footer">Heidi Health Talent Acquisition &nbsp;·&nbsp; <span id="certId">,</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 20, SOURCES ============ -->
+  <section class="slide" data-slide="18">
+    <div class="inner">
+      <span class="eyebrow">Sources &amp; further reading</span>
+      <h2 class="slide-title">Where this module draws from.</h2>
+      <p class="lede">Peer-reviewed research plus Australian regulatory guidance. All sources are publicly available.</p>
+
+      <h3>Australian regulatory &amp; legal</h3>
+      <ul>
+        <li><a href="https://humanrightscommission.vic.gov.au" target="_blank" rel="noopener">Victorian Equal Opportunity and Human Rights Commission</a>, Guideline for the recruitment industry and employers: Complying with the Equal Opportunity Act 2010 (2014).</li>
+        <li><a href="https://humanrights.gov.au/resource-hub/theres-nothing-casual-about-racism/guidetool/step-by-step-guide-to-preventing-discrimination-in-recruitment" target="_blank" rel="noopener">Australian Human Rights Commission</a>, Step-by-step guide to preventing discrimination in recruitment.</li>
+        <li><a href="https://www.fairwork.gov.au/employment-conditions/protections-at-work/protection-from-discrimination-at-work" target="_blank" rel="noopener">Fair Work Ombudsman</a>, Protection from discrimination at work (Fair Work Act 2009 adverse action framework).</li>
+        <li><a href="https://www.governanceinstitute.com.au/news_media/say-what-navigating-unlawful-interview-questions/" target="_blank" rel="noopener">Governance Institute of Australia</a>, Say what? Navigating unlawful interview questions.</li>
+        <li>Equal Opportunity Act 2010 (Vic); Fair Work Act 2009 (Cth); Age Discrimination Act 2004 (Cth); Disability Discrimination Act 1992 (Cth); Racial Discrimination Act 1975 (Cth); Sex Discrimination Act 1984 (Cth).</li>
+      </ul>
+
+      <h3>Further reading, practitioner guides</h3>
+      <ul>
+        <li><a href="https://www.wa.gov.au/government/multi-step-guides/hiring-managers-toolkit/assess-and-select/managing-unconscious-bias" target="_blank" rel="noopener">Government of Western Australia</a>, Hiring Managers Toolkit: Managing Unconscious Bias.</li>
+        <li><a href="https://www.socialtalent.com/blog/recruiting/9-types-of-bias" target="_blank" rel="noopener">SocialTalent</a>, 9 Types of Bias in the Recruitment Process.</li>
+        <li><a href="https://rework.withgoogle.com/guides/hiring-use-structured-interviewing/" target="_blank" rel="noopener">Google re:Work</a>, Structured interviewing guidance.</li>
+      </ul>
+
+      <h3>Peer-reviewed research and university sources</h3>
+      <ul>
+        <li>Bertrand, M., &amp; Mullainathan, S. (2004). Are Emily and Greg More Employable than Lakisha and Jamal? American Economic Review, 94(4), Chicago / MIT.</li>
+        <li>Bohnet, I. (2016). What Works: Gender Equality by Design. Harvard University Press, Kennedy School.</li>
+        <li>Kahneman, D. (2011). Thinking, Fast and Slow., Princeton University.</li>
+        <li>Schmidt, F. L., &amp; Hunter, J. E. (1998). The validity and utility of selection methods. Psychological Bulletin, 124(2).</li>
+        <li>Correll, S. J., Benard, S., &amp; Paik, I. (2007). Getting a job: Is there a motherhood penalty? AJS, 112(5), Stanford.</li>
+        <li>Ambady, N., &amp; Rosenthal, R. (1992). Thin slices of expressive behavior. Psychological Bulletin, 111(2).</li>
+        <li>Sommers, S. R. (2006). On racial diversity and group decision making. JPSP, 90(4), Tufts.</li>
+        <li>Goldin, C., &amp; Rouse, C. (2000). Orchestrating Impartiality. AER, 90(4), Harvard / Princeton.</li>
+        <li>Rock, D., &amp; Grant, H. (2016). Why Diverse Teams Are Smarter. Harvard Business Review.</li>
+        <li>McKinsey &amp; Company (2020). Diversity Wins: How Inclusion Matters.</li>
+        <li><a href="https://implicit.harvard.edu/implicit/takeatest.html" target="_blank" rel="noopener">Project Implicit</a>, Harvard University.</li>
+      </ul>
+
+      <p style="margin-top:28px; font-size:13px; color:var(--muted);">Module v2.0, maintained by Heidi Health Talent Acquisition. Feedback &amp; improvements via #people-talent on Slack.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="controls">
+  <div class="inner">
+    <button class="btn ghost" id="prevBtn" onclick="prevSlide()">← Back</button>
+    <div class="dots" id="dots"></div>
+    <span class="slide-count" id="slideCount">1 / 21</span>
+    <button class="btn primary" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </div>
+</div>
+
+<script>
+  const TOTAL = 19;
+  let current = 0;
+  const quizState = { answers: {}, attempts: {}, score: 0, passed: false, answered: 0 };
+
+  // === NAVIGATION ===
+  function goToSlide(n) {
+    if (n < 0 || n >= TOTAL) return;
+    const slides = document.querySelectorAll('.slide');
+    slides[current].classList.remove('active');
+    if (n < current) slides[current].classList.add('exit-left');
+    else slides[current].classList.remove('exit-left');
+    current = n;
+    slides[current].classList.add('active');
+    slides[current].classList.remove('exit-left');
+    updateUI();
+    // Scroll slide content to top
+    slides[current].scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function nextSlide() { goToSlide(current + 1); }
+  function prevSlide() { goToSlide(current - 1); }
+
+  function updateUI() {
+    // Progress bar
+    const pct = Math.round(((current + 1) / TOTAL) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('chipProgress').textContent = pct + '% complete';
+    document.getElementById('slideCount').textContent = (current + 1) + ' / ' + TOTAL;
+    // Prev/Next
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === TOTAL - 1;
+    // Dots
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+      d.classList.toggle('visited', i < current);
+    });
+  }
+
+  // Build dots
+  (function buildDots(){
+    const dotsEl = document.getElementById('dots');
+    for (let i = 0; i < TOTAL; i++) {
+      const b = document.createElement('button');
+      b.className = 'dot';
+      b.setAttribute('aria-label', 'Go to slide ' + (i+1));
+      b.onclick = () => goToSlide(i);
+      dotsEl.appendChild(b);
+    }
+  })();
+
+  // Keyboard
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
+
+  // === QUIZ ===
+  document.querySelectorAll('.quiz-slide').forEach(slide => {
+    const qid = slide.dataset.quiz;
+    const correct = slide.dataset.correct;
+    slide.querySelectorAll('input[type="radio"]').forEach(r => {
+      r.addEventListener('change', () => {
+        const val = r.value;
+        const labels = slide.querySelectorAll('label.option');
+        labels.forEach(l => { l.classList.remove('correct', 'incorrect'); l.classList.add('disabled'); });
+        labels.forEach(l => {
+          const v = l.querySelector('input').value;
+          if (v === correct) l.classList.add('correct');
+          if (v === val && v !== correct) l.classList.add('incorrect');
+        });
+        const fb = slide.querySelector('.feedback');
+        const tplOK = slide.querySelector('#tpl-fb-' + qid + '-correct');
+        const tplNO = slide.querySelector('#tpl-fb-' + qid + '-incorrect');
+        const ok = (val === correct);
+        fb.innerHTML = ok ? tplOK.innerHTML : tplNO.innerHTML;
+        fb.className = 'feedback show ' + (ok ? 'correct' : 'incorrect');
+        // Disable all radios
+        slide.querySelectorAll('input[type="radio"]').forEach(x => x.disabled = true);
+        // Track
+        quizState.answers[qid] = { val, ok };
+        recomputeScore();
+      });
+    });
+  });
+
+  function recomputeScore() {
+    let score = 0, answered = 0;
+    for (let i = 1; i <= 5; i++) {
+      if (quizState.answers[i]) {
+        answered += 1;
+        if (quizState.answers[i].ok) score += 1;
+      }
+    }
+    quizState.score = score;
+    quizState.answered = answered;
+    quizState.passed = (score >= 4);
+    updateResultPanel();
+    updateDeclarationGate();
+  }
+
+  function updateResultPanel() {
+    const ring = document.getElementById('scoreRing');
+    const num = document.getElementById('scoreNum');
+    const sub = document.getElementById('scoreSub');
+    const title = document.getElementById('resultTitle');
+    const message = document.getElementById('resultMessage');
+    const cta = document.getElementById('toDeclBtn');
+
+    num.textContent = quizState.score + '/5';
+    const pct = (quizState.score / 5) * 360;
+    ring.style.background = `conic-gradient(var(--yellow) ${pct}deg, var(--line) ${pct}deg)`;
+
+    if (quizState.answered < 5) {
+      title.textContent = 'Quiz in progress';
+      message.textContent = 'Answer all five questions to see your final result. You have answered ' + quizState.answered + ' of 5 so far.';
+      sub.textContent = 'Score';
+      cta.disabled = true;
+    } else if (quizState.passed) {
+      title.textContent = 'Well done, you passed.';
+      message.textContent = 'You scored ' + quizState.score + ' out of 5. Continue to the declaration of completion to lock in your training record.';
+      sub.textContent = 'Passed';
+      cta.disabled = false;
+    } else {
+      title.textContent = 'Close, but not quite.';
+      message.textContent = 'You scored ' + quizState.score + ' of 5, you need at least 4 to pass. Use Retake quiz to try again; the feedback on each question will guide you.';
+      sub.textContent = 'Retry';
+      cta.disabled = true;
+    }
+  }
+
+  function retakeQuiz() {
+    quizState.answers = {};
+    quizState.score = 0;
+    quizState.answered = 0;
+    quizState.passed = false;
+    document.querySelectorAll('.quiz-slide').forEach(slide => {
+      slide.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+      slide.querySelectorAll('label.option').forEach(l => l.classList.remove('correct', 'incorrect', 'disabled'));
+      const fb = slide.querySelector('.feedback');
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+    });
+    updateResultPanel();
+    updateDeclarationGate();
+    goToSlide(11);
+  }
+
+  // === DECLARATION ===
+  function updateDeclarationGate() {
+    const btn = document.getElementById('submitDeclaration');
+    if (!btn) return;
+    const name = document.getElementById('declName').value.trim();
+    const email = document.getElementById('declEmail').value.trim();
+    const date = document.getElementById('declDate').value;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const formOk = name && emailOk && date;
+    btn.disabled = !(formOk && quizState.passed);
+    if (!quizState.passed) btn.title = 'Pass the quiz first (4 of 5)';
+    else if (!formOk) btn.title = 'Enter your full name, work email and date';
+    else btn.title = 'Ready to sign';
+  }
+
+  ['declName','declEmail','declDate'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateDeclarationGate);
+  });
+
+  // Auto-fill today's date
+  (function(){
+    const d = new Date();
+    const iso = d.toISOString().slice(0,10);
+    const el = document.getElementById('declDate');
+    if (el) el.value = iso;
+  })();
+
+  // --- Submission state ---
+  let lastSubmissionPayload = null;
+  let submissionSucceeded = false;
+
+  async function postSubmission(payload) {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const text = await res.text().catch(() => '');
+      throw new Error('Server responded ' + res.status + (text ? ': ' + text : ''));
+    }
+    return res.json().catch(() => ({}));
+  }
+
+  function setSubmitStatus(msg, tone) {
+    const el = document.getElementById('submitStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.color = tone === 'error' ? 'var(--danger)' : (tone === 'ok' ? 'var(--ok)' : 'var(--muted)');
+  }
+
+  async function runSubmission() {
+    const btn = document.getElementById('submitDeclaration');
+    const name = document.getElementById('declName').value.trim();
+    const email = document.getElementById('declEmail').value.trim();
+    const date = document.getElementById('declDate').value;
+    const stamp = Date.now().toString(36).toUpperCase();
+    const slug = name.replace(/[^A-Za-z]/g,'').slice(0,4).toUpperCase() || 'HEIDI';
+    const recordId = 'HH-BIAS-' + slug + '-' + stamp;
+
+    // Render certificate immediately (show the cert but submission may be pending)
+    document.getElementById('certName').textContent = name;
+    document.getElementById('certDate').textContent = date;
+    document.getElementById('certScore').textContent = quizState.score + ' / 5';
+    document.getElementById('certId').textContent = 'Record ID: ' + recordId;
+    document.getElementById('certificate').classList.add('show');
+    document.getElementById('printCert').style.display = 'inline-block';
+    setTimeout(() => {
+      document.getElementById('certificate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+
+    lastSubmissionPayload = {
+      name,
+      email,
+      date,
+      score: quizState.score,
+      recordId,
+      timestamp: new Date().toISOString(),
+      userAgent: navigator.userAgent,
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    setSubmitStatus('Recording your completion…', 'muted');
+
+    try {
+      await postSubmission(lastSubmissionPayload);
+      submissionSucceeded = true;
+      btn.textContent = '✓ Completed';
+      setSubmitStatus('Recorded. You can print or save your certificate below.', 'ok');
+    } catch (err) {
+      console.error('Submission failed:', err);
+      submissionSucceeded = false;
+      btn.textContent = 'Retry submission';
+      btn.disabled = false;
+      setSubmitStatus('Submission failed — your certificate is valid but the record did not save. Please retry.', 'error');
+    }
+  }
+
+  document.getElementById('submitDeclaration').addEventListener('click', () => {
+    if (submissionSucceeded) return;
+    if (lastSubmissionPayload) {
+      // Retry with the same payload & record ID
+      const btn = document.getElementById('submitDeclaration');
+      btn.disabled = true;
+      btn.textContent = 'Retrying…';
+      setSubmitStatus('Retrying…', 'muted');
+      postSubmission(lastSubmissionPayload)
+        .then(() => {
+          submissionSucceeded = true;
+          btn.textContent = '✓ Completed';
+          setSubmitStatus('Recorded. You can print or save your certificate below.', 'ok');
+        })
+        .catch((err) => {
+          console.error('Retry failed:', err);
+          btn.textContent = 'Retry submission';
+          btn.disabled = false;
+          setSubmitStatus('Still not saving — check your connection and retry, or contact People Ops with your Record ID.', 'error');
+        });
+      return;
+    }
+    runSubmission();
+  });
+
+  document.getElementById('printCert').addEventListener('click', () => { window.print(); });
+
+  // Init
+  updateUI();
+  updateResultPanel();
+</script>
+
+</body>
+</html>
